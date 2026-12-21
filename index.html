@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101810">
+  <meta name="description" content="雾岛突围：一款即开即玩的 3D 大逃杀风格第一人称射击游戏，支持电脑和手机。">
+  <title>雾岛突围 · LAST LIGHT</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main class="viewport" id="viewport">
+    <div id="game" aria-label="3D 第一人称射击游戏"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar" id="topbar">
+      <a class="brand" href="#" aria-label="雾岛突围主页"><span class="brand-mark">L</span><span class="brand-text">LAST <b>LIGHT</b><small>ISLAND SURVIVAL</small></span></a>
+      <div class="match-meta"><span class="live-dot"></span> LIVE <i></i> <span id="match-time">00:00</span><i></i> <span class="season">赛季 08 · 迷雾边界</span></div>
+      <button class="sound-button" id="sound-button" aria-label="切换声音"><span id="sound-symbol">♫</span><span>声音</span></button>
+    </header>
+    <section class="title-screen" id="title-screen">
+      <div class="hero-copy"><div class="eyebrow"><span></span> RECLAIM THE ISLAND <span></span></div><h1>最后的<span class="title-accent">光</span></h1><div class="title-en">STAY SHARP. <b>STAY ALIVE.</b></div><p class="intro">迷雾正在逼近。拾起装备，活到最后。<br>整个海岛，只有一个赢家。</p>
+        <button class="play-button" id="play-button"><span class="play-icon">▶</span><span class="play-label">开始突围<small>ENTER THE ISLAND</small></span><span class="play-arrow">↗</span></button>
+        <div class="game-features"><span>◉ 单人吃鸡挑战</span><span>◈ 随机空投补给</span><span>⌖ 动态缩小安全区</span></div>
+      </div>
+      <div class="how-to"><div class="how-head"><span>新兵手册</span><span>FIELD GUIDE / 01</span></div><div class="guide-row"><div class="key-cluster"><kbd>W</kbd><div><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div></div><span>移动<span class="dim"> / 切换视角：鼠标</span></span></div><div class="guide-row"><kbd class="wide-key">SHIFT</kbd><span>冲刺移动 <span class="dim">/ 手机：左侧摇杆</span></span></div><div class="guide-row"><kbd class="wide-key">SPACE</kbd><span>跳跃 <span class="dim">/ 手枪自动瞄准</span></span></div><div class="guide-row"><kbd class="wide-key">FIRE</kbd><span>开火 <span class="dim">/ PC：点击鼠标</span></span></div><div class="guide-foot">战术建议：按 <kbd class="tiny-key">R</kbd> 重新装填，搜刮金色空投补给。</div></div>
+      <div class="chapter-label"><span>CHAPTER 01</span><span>·</span><span>THE FOG IS CLOSING</span></div>
+    </section>
+    <section class="hud hidden" id="hud"><div class="hud-top-left"><div class="location-pill"><span class="location-icon">⌖</span><div><small>CURRENT LOCATION</small><strong>翡翠海岸 <i>·</i> 废弃瞭望站</strong></div></div><div class="storm-pill" id="storm-pill"><span class="storm-icon">◉</span><span><small>安全区刷新</small><strong id="storm-text">信号区稳定</strong></span></div></div>
+      <div class="minimap"><canvas id="minimap" width="180" height="180"></canvas><div class="minimap-label"><span class="live-dot"></span> ISLAND / A3</div></div>
+      <div class="hud-top-right"><div class="alive-counter"><span class="players-icon">♟</span><span><b id="alive-count">18</b><small>PLAYERS ALIVE</small></span></div><div class="kill-counter"><span class="kill-icon">✕</span><span><b id="kill-count">00</b><small>ELIMINATIONS</small></span></div></div>
+      <div class="center-crosshair"><span></span><i></i></div>
+      <div class="hit-marker hidden" id="hit-marker">✦</div>
+      <div class="kill-feed" id="kill-feed"></div>
+      <div class="notification" id="notification"></div>
+      <div class="hud-bottom-left"><div class="health-card"><div class="health-label"><span>♥</span> 生命值 <b id="health-number">100</b></div><div class="bar-track"><div class="health-bar" id="health-bar"></div></div><div class="boost-row"><span>BOOST</span><div class="boost-track"><div id="boost-bar"></div></div></div></div></div>
+      <div class="hud-bottom-center"><div class="compass"><span>N</span><span>NE</span><span>E</span><span>SE</span><span>S</span></div><div class="coords">ISLAND GRID <b id="coords">A3 / 028</b></div></div>
+      <div class="hud-bottom-right"><div class="weapon-card"><div class="weapon-info"><span class="weapon-type">ASSAULT RIFLE</span><strong>SCAR-L <span>· 5.56mm</span></strong><div class="ammo-count"><b id="ammo-count">30</b><span>/</span><span id="reserve-count">120</span><small> AUTO</small></div></div><div class="weapon-art"><div class="rifle-icon">⌁</div><div class="fire-mode">⊙ <span>突击模式</span></div></div><div class="weapon-keys"><kbd>R</kbd> 换弹 <i></i> <kbd>1</kbd> 主武器</div></div></div>
+      <div class="touch-controls" id="touch-controls"><div class="joystick" id="joystick"><div class="joy-ring"><div class="joy-knob" id="joy-knob"></div></div></div><div class="look-zone" id="look-zone"></div><div class="touch-actions"><button id="reload-touch" class="touch-small">↻<small>换弹</small></button><button id="jump-touch" class="touch-small">↑<small>跳跃</small></button><button id="fire-touch" class="touch-fire"><span>✛</span><small>开火</small></button></div></div>
+      <button class="pause-button" id="pause-button" aria-label="暂停">Ⅱ</button>
+    </section>
+    <section class="result-screen hidden" id="result-screen"><span class="result-kicker" id="result-kicker">MISSION COMPLETE</span><h2 id="result-title">大吉大利<span>，</span><br>今晚吃鸡。</h2><p id="result-copy">海岛现在属于你。</p><div class="result-stats"><div><b id="final-kills">0</b><span>淘汰对手</span></div><div><b id="final-time">00:00</b><span>生存时间</span></div><div><b>TOP <i id="final-rank">01</i></b><span>最终名次</span></div></div><button class="play-button result-again" id="again-button"><span class="play-icon">↺</span><span class="play-label">再次部署<small>BACK INTO THE FOG</small></span><span class="play-arrow">↗</span></button></section>
+    <footer class="footer" id="footer"><span>© LAST LIGHT ISLAND</span><span>NOTHING VENTURED, NOTHING WON.</span><span>PC &amp; MOBILE</span></footer>
+    <div class="loading-overlay hidden" id="loading-overlay"><div class="loading-brand">L<span>.</span></div><div class="loading-title">正在空降海岛 <span id="loading-percent">0%</span></div><div class="loading-track"><div id="loading-progress"></div></div><div class="loading-caption" id="loading-caption">正在准备装备...</div></div>
+    <div class="toast" id="toast"></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
