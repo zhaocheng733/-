@@ -1,94 +1,45 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<title>开放世界赛车游戏</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{overflow:hidden;background:#222}
-canvas{display:block;margin:0 auto;background:#558855}
-.info{position:absolute;top:10px;left:10px;color:#fff;font-family:sans-serif;
-background:rgba(0,0,0,0.6);padding:8px;border-radius:6px}
-</style>
-</head>
-<body>
-<div class="info">
-  <div>W：加速｜S：减速/倒车</div>
-  <div>A D：左右转向</div>
-  <div id="speed">速度：0</div>
-</div>
-<canvas id="game"></canvas>
-<script>
-const canvas = document.getElementById('game');
-const ctx = canvas.getContext('2d');
-function resize(){
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize',resize);
+# 荒野狂飙 · DUST RUSH
 
-const car = {
-  x: canvas.width/2,
-  y: canvas.height/2,
-  angle:0,
-  speed:0,
-  maxSpeed:6,
-  acc:0.12,
-  dec:0.06,
-  turnSpeed:0.035
-}
-const keys = {};
-window.addEventListener('keydown',e=>keys[e.key.toLowerCase()]=true);
-window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+一款原创、免安装、支持手机的第一人称越野赛车游戏。选一条战区路线，在荒漠峡谷、松岭林道或暮色海港穿越 3.2–3.5 公里，与其他车手争先冲线。
 
-function drawWorld(){
-  ctx.fillStyle="#589958";
-  ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.fillStyle="#777777";
-  ctx.fillRect(0,canvas.height/2-35,canvas.width,70);
-  ctx.fillRect(canvas.width/2-35,0,70,canvas.height);
-}
-function drawCar(){
-  ctx.save();
-  ctx.translate(car.x,car.y);
-  ctx.rotate(car.angle);
-  ctx.fillStyle="#2266dd";
-  ctx.fillRect(-22,-12,44,24);
-  ctx.fillStyle="#111";
-  ctx.fillRect(-18,-14,12,6);
-  ctx.fillRect(-18,8,12,6);
-  ctx.fillRect(6,-14,12,6);
-  ctx.fillRect(6,8,12,6);
-  ctx.restore();
-}
-function update(){
-  if(keys['w']) car.speed += car.acc;
-  if(keys['s']) car.speed -= car.acc;
-  if(keys['a']) car.angle -= car.turnSpeed;
-  if(keys['d']) car.angle += car.turnSpeed;
+**在线游玩：** https://zhaocheng733.github.io/-/redline/  
+每条赛道会在本机保存个人最佳成绩。不需要账户或联机服务。
 
-  car.speed = Math.max(-3, Math.min(car.maxSpeed, car.speed));
-  if(!keys['w'] && !keys['s']){
-    if(car.speed>0) car.speed -= car.dec;
-    if(car.speed<0) car.speed += car.dec;
-  }
-  car.x += Math.cos(car.angle)*car.speed;
-  car.y += Math.sin(car.angle)*car.speed;
-  if(car.x<25) car.x=25;
-  if(car.x>canvas.width-25) car.x=canvas.width-25;
-  if(car.y<25) car.y=25;
-  if(car.y>canvas.height-25) car.y=canvas.height-25;
+## 操作
 
-  document.getElementById('speed').innerText = "速度："+car.speed.toFixed(2);
-}
-function loop(){
-  drawWorld();
-  update();
-  drawCar();
-  requestAnimationFrame(loop);
-}
-loop();
-</script>
-</body>
-</html>
+| 动作 | 电脑 | 手机 |
+|---|---|---|
+| 加速 | W 或 ↑ | 长按右侧「油门」 |
+| 左右转向 | A / D 或 ← / → | 长按左侧 ‹ / › |
+| 氮气加速 | 长按 Space | 长按右侧闪电按钮 |
+| 刹车 | S 或 ↓ | 长按右侧刹车 |
+| 暂停 | Escape 或 P | 选择右上「退出比赛」后点击暂停界面「继续比赛」 |
+
+连续双按方向会漂移减速。驶离公路和撞上对手也会损失速度。完成赛道的个人最佳成绩保存在当前浏览器。点击赛道选择即可切换路线。请注意：选择退出会暂停比赛；返回车库后重新开始计时。
+
+## 直接部署
+
+这是零构建步骤的纯静态站点，WebGL 模型引擎已随文件一同打包。用 HTTP 服务器打开本目录的 `index.html` 即可试玩：
+
+```sh
+python3 -m http.server 8080
+```
+
+浏览器访问 `http://localhost:8080/`。支持 WebGL 的浏览器使用 Three.js 3D 赛道；如浏览器禁用 WebGL，游戏会自动使用 Canvas 后备渲染，仍可比赛。
+
+> **计时排行榜注意事项：** 成绩和赛道选择存储在浏览器本地；不上传个人信息，不需要账户、Cookie 或第三方服务。清除浏览器网站数据会清空本地成绩。更多自定义玩法可直接编辑 `game.js`。
+
+## 游戏特点
+
+- Three.js 3D 第一人称赛车与真实转弯、坡度和绚丽风景。
+- 三条独立设计赛道、六名 AI 对手、加速／氮气／碰撞减速／检查点。
+- 原创座舱、数字仪表、比赛暂停与逐赛道 PB。
+- 键盘、指针、移动端双触摸；无需安装 App、无构建工具、无第三方运行时请求。
+- 自动适配渲染缩放和窄屏布局；后台切换时自动安全暂停。
+
+### 第三方许可
+
+- [Three.js](https://threejs.org/)，MIT；见 `vendor/three.LICENSE.txt`。
+- [Anton 字体](https://fonts.google.com/specimen/Anton)，SIL Open Font License；见 `vendor/Anton.OFL.txt`。
+- [IBM Plex Mono](https://fonts.google.com/specimen/IBM+Plex+Mono)，SIL Open Font License；见 `vendor/IBM-Plex-Mono.OFL.txt`。
+- 赛道、游戏机制、字体排版、驾驶舱、界面、矢量艺术和音效均为原创。
