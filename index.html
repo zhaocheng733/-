@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#11120f">
+  <meta name="description" content="荒野狂飙 DUST RUSH——穿越荒漠、山地与暮色港湾的第一人称战术越野赛车。开箱即玩，支持手机与键盘。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="荒野狂飙 · DUST RUSH">
+  <meta property="og:description" content="道路尽头，规则之外。三条战区赛道，第一人称极速竞速。">
+  <meta property="og:image" content="https://zhaocheng733.github.io/-/redline/art/cover.svg">
+  <title>荒野狂飙 · DUST RUSH</title>
+  <link rel="icon" href="art/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/three.min.js" as="script">
+  <link rel="preload" href="world.js" as="script">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.min.js"></script>
+  <script defer src="world.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main id="game" class="game">
+    <canvas id="view" aria-label="荒野狂飙比赛画面"></canvas>
+    <div class="atmosphere" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="filmgrain" aria-hidden="true"></div>
+
+    <header class="masthead">
+      <a class="brand" href="#" aria-label="DUST RUSH 返回首页">
+        <svg class="brand-mark" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M21 2 40 36H2L21 2Z" fill="#F04F33"/><path d="m21 12 11 20H10l11-20Z" fill="#171811"/><path d="M21 18v10" stroke="#F04F33" stroke-width="3"/><circle cx="21" cy="32" r="1.5" fill="#EEE9DE"/></svg>
+        <span class="brand-type">DUST<span>RUSH</span></span>
+        <i class="brand-divider"></i><span class="brand-sub">WILD FRONTIER<br>RACING DIVISION</span>
+      </a>
+      <div class="mast-right"><span class="live-dot"></span> <span>战区天气正常</span><span class="mast-sep">/</span><span>亚太 · 01</span></div>
+    </header>
+
+    <section id="landing" class="landing" aria-label="选择比赛">
+      <div class="hero-copy">
+        <div class="kicker"><span class="kicker-line"></span> FRONTIER MOTORSPORTS <span class="kicker-dim">· SEASON 01</span></div>
+        <h1>荒野<span class="hero-cut">狂飙</span><span class="hero-dot">.</span></h1>
+        <div class="hero-en">NO RULES. <span>JUST THE ROAD.</span></div>
+        <p class="hero-description">检查引擎。选好路线。<br>冲破最后一道路障。</p>
+        <div class="hero-stats">
+          <div><span class="stat-icon">◈</span><span><strong>03</strong><small>条战区路线</small></span></div>
+          <i></i>
+          <div><span class="stat-icon">◎</span><span><strong>06</strong><small>名线上级对手</small></span></div>
+          <i></i>
+          <div><span class="stat-icon">↗</span><span><strong>320</strong><small>马力 · 涡轮增压</small></span></div>
+        </div>
+        <div class="editorial-tag"><span class="tag-mark">D/R</span><span>已识别作战区域&nbsp;&nbsp;·&nbsp;&nbsp;路线数据已更新</span></div>
+      </div>
+
+      <aside class="mission-card" aria-label="赛事任务简报">
+        <div class="card-header"><span class="card-overline"><span class="live-dot"></span> MISSION BRIEF</span><span class="brief-index">DR—001</span></div>
+        <div class="brief-rule"></div>
+        <div class="location-eyebrow">SELECT YOUR DROP ZONE</div>
+        <h2 class="section-title">选择赛道<span> / ROUTE</span></h2>
+        <div id="track-list" class="track-list">
+          <button class="track-option selected" data-track="0" type="button" aria-pressed="true">
+            <span class="track-number">01</span><span class="track-copy"><strong>赤岩峡谷</strong><small>RED CANYON &nbsp;·&nbsp; 荒漠公路</small></span><span class="track-temp">32° <span>☀</span></span><span class="track-select" aria-hidden="true">↗</span>
+          </button>
+          <button class="track-option" data-track="1" type="button" aria-pressed="false">
+            <span class="track-number">02</span><span class="track-copy"><strong>松岭哨站</strong><small>PINE RIDGE &nbsp;·&nbsp; 山地林道</small></span><span class="track-temp">14° <span>◈</span></span><span class="track-select" aria-hidden="true">↗</span>
+          </button>
+          <button class="track-option" data-track="2" type="button" aria-pressed="false">
+            <span class="track-number">03</span><span class="track-copy"><strong>暮色港湾</strong><small>DUSK HARBOR &nbsp;·&nbsp; 沿海公路</small></span><span class="track-temp">19° <span>◐</span></span><span class="track-select" aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <div class="vehicle-row"><span class="vehicle-label">可用载具</span><span class="vehicle-name"><span class="vehicle-dot"></span> MAMBA&nbsp; / &nbsp;V8 TURBO</span><span class="vehicle-class">CLASS A</span></div>
+        <button id="start" class="start-button" type="button"><span class="start-content"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 8 7-8 7V5Z" fill="currentColor"/></svg><span class="start-label">进入比赛</span><small>DEPLOY NOW</small></span><span class="start-key">↗</span></button>
+        <div class="card-foot"><span><i>◷</i> 单人计时赛</span><span class="personal-best">最佳 <b id="best-menu">—:——</b></span></div>
+      </aside>
+
+      <div class="side-coord" aria-hidden="true">34°03′ N &nbsp; 118°14′ W</div>
+    </section>
+
+    <section id="race-hud" class="race-hud hidden" aria-label="比赛数据">
+      <div class="hud-top"><button id="back" class="hud-back" type="button" aria-label="返回赛道选择"><span>←</span> 退出比赛</button><div class="hud-region"><span class="live-dot"></span><span id="hud-location">RED CANYON</span><span class="hud-split">/</span> SOLO TIME ATTACK</div><div class="hud-position"><span class="hud-position-big" id="position">01</span><span class="hud-position-copy">名次<br><span>POS</span></span><span class="position-total">/ 07</span></div></div>
+      <div class="race-data"><div class="speed-block"><div class="speed-value"><span id="speed">000</span><span class="speed-unit">KM/H</span></div><div class="speed-meter"><i id="speed-fill"></i><i id="boost-meter"></i></div><div class="speed-meta"><span>VEHICLE SPEED</span><span id="gear">GEAR&nbsp; N</span></div></div><div class="timer-block"><span class="data-label">赛时 <i>RACE TIME</i></span><strong id="timer">00:00.00</strong><span class="best-mini">最佳 <b id="best-hud">—:——</b></span></div><div class="distance-block"><span class="data-label">剩余距离 <i>DISTANCE</i></span><strong id="distance">3.2 <small>KM</small></strong><div class="progress-track"><i id="progress-fill"></i><span id="checkpoint-marker"></span></div><span class="checkpoint-caption">START <span>FINISH</span></span></div></div>
+      <div id="countdown" class="countdown hidden" aria-live="assertive"><span class="countdown-caption">RACE STARTS IN</span><strong id="countdown-value">3</strong><span class="countdown-ruler"></span></div>
+      <div class="boost-flash" id="boost-flash" aria-hidden="true">N₂O&nbsp; OVERDRIVE</div>
+      <div class="race-notice" id="notice" aria-live="polite"></div>
+      <section id="finish-panel" class="finish-panel hidden" aria-label="比赛结果"><div class="finish-kicker"><span class="live-dot"></span> RACE COMPLETE &nbsp;·&nbsp; MISSION ACCOMPLISHED</div><h2 id="finish-title">干得漂亮<span>.</span></h2><p id="finish-subtitle">检查点已通过，赛车手。</p><div class="result-row"><div><span>本场成绩</span><strong id="result-time">00:00.00</strong></div><i></i><div><span>个人最佳</span><strong id="result-best">00:00.00</strong></div><i></i><div><span>最终名次</span><strong id="result-position">01 <small>/ 07</small></strong></div></div><div class="result-actions"><button id="retry" class="start-button retry-button" type="button"><span class="start-content"><span class="retry-symbol">↻</span><span class="start-label">再跑一圈</span><small>RACE AGAIN</small></span><span class="start-key">↗</span></button><button id="to-menu" class="menu-button" type="button">返回车库 &nbsp;↗</button></div></section>
+      <div class="cockpit" aria-hidden="true"><div class="cockpit-dash"><div class="dash-seam"></div><div class="dash-vent"></div></div><div class="wheel-spoke wheel-spoke-left"></div><div class="wheel-spoke wheel-spoke-right"></div><div class="wheel"><div class="wheel-top"></div><div class="wheel-center"><span>DR</span></div><div class="wheel-stitch"></div></div><div class="cockpit-brand">FRONTIER MOTORSPORTS <span>·</span> 4WD</div></div>
+      <div id="touch-controls" class="touch-controls" aria-label="触控驾驶操作"><div class="touch-cluster touch-steering"><button class="touch-button touch-arrow" data-control="left" type="button" aria-label="向左转弯"><span>‹</span></button><div class="steering-label">STEER</div><button class="touch-button touch-arrow" data-control="right" type="button" aria-label="向右转弯"><span>›</span></button></div><div class="touch-cluster touch-pedals"><button class="touch-button touch-boost" data-control="boost" type="button" aria-label="氮气加速"><span>↯</span><small>氮气</small></button><button class="touch-button touch-gas" data-control="gas" type="button" aria-label="油门，加速"><span class="gas-chevron">»</span><span class="pedal-text">油门</span><small>ACCELERATE</small></button><button class="touch-button touch-brake" data-control="brake" type="button" aria-label="刹车，减速"><span>↓</span><small>BRAKE</small></button></div></div>
+      <div class="keyboard-hint" aria-label="键盘说明"><span class="key-cap">W</span><span class="key-or">/</span><span class="key-cap">↑</span><span>加速</span><span class="key-gap"></span><span class="key-cap">A</span><span class="key-or">/</span><span class="key-cap">D</span><span>转向</span><span class="key-gap"></span><span class="key-cap space-cap">SPACE</span><span>氮气</span><span class="key-gap"></span><span class="key-cap">S</span><span>刹车</span>
+      </div>
+      <div id="pause-overlay" class="pause-overlay hidden"><div><span class="pause-eyebrow">SIGNAL LOST</span><h2>比赛已暂停<span>.</span></h2><p>重新回到赛道，手握方向。</p><button id="resume" class="start-button" type="button"><span class="start-content"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 5 8 7-8 7V5Z" fill="currentColor"/></svg><span class="start-label">继续比赛</span><small>RESUME DRIVING</small></span><span class="start-key">↗</span></button></div></div>
+    </section>
+    <footer class="footer"><span>© 2026 FRONTIER MOTORSPORTS</span><span>DR—001 &nbsp; / &nbsp; ENGINEERED FOR THE WILD</span><span class="footer-right">EVERY ROAD HAS AN EXIT.</span></footer>
+    <div id="notice-live" class="sr-only" role="status" aria-live="polite"></div>
+  </main>
+</body>
+</html>
